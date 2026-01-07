@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduBridge AI - Pitch Deck</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .slide {
+            width: 100vw;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 80px;
+            position: relative;
+            page-break-after: always;
+        }
+
+        /* Modern Gradient Backgrounds */
+        .slide-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .slide-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 15s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .slide-dark {
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+        }
+
+        .slide-accent {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+
+        .slide-warm {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .slide-light {
+            background: #ffffff;
+            color: #1a1a2e;
+        }
+
+        .slide-blue {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .slide-orange {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 5em;
+            font-weight: 800;
+            margin-bottom: 30px;
+            letter-spacing: -2px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            font-size: 3.5em;
+            font-weight: 700;
+            margin-bottom: 40px;
+            text-align: center;
+            letter-spacing: -1px;
+        }
+
+        .slide-light h2 {
+            color: #1a1a2e;
+        }
+
+        h3 {
+            font-size: 2em;
+            margin: 25px 0 15px 0;
+            font-weight: 700;
+        }
+
+        .slide-light h3 {
+            color: #667eea;
+        }
+
+        p, li {
+            font-size: 1.4em;
+            line-height: 1.8;
+            margin: 12px 0;
+        }
+
+        .subtitle {
+            font-size: 1.8em;
+            opacity: 0.95;
+            margin-bottom: 15px;
+            font-weight: 600;
+            position: relative;
+            z-index: 2;
+        }
+
+        .tagline {
+            font-size: 2em;
+            font-style: italic;
+            opacity: 0.9;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Cards & Containers */
+        .card {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 35px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.2);
+        }
+
+        .slide-light .card {
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            padding: 40px 50px;
+            border-radius: 24px;
+            margin: 25px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+        }
+
+        .slide-light .stat-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+        }
+
+        .big-number {
+            font-size: 5em;
+            font-weight: 800;
+            display: block;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .slide-light .big-number {
+            background: linear-gradient(135deg, #ffffff 0%, #ffd89b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            width: 100%;
+            max-width: 1400px;
+            margin-top: 30px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+            width: 100%;
+            max-width: 1400px;
+            margin-top: 30px;
+        }
+
+        /* Lists */
+        ul {
+            list-style: none;
+            max-width: 900px;
+        }
+
+        li {
+            margin: 20px 0;
+            padding-left: 40px;
+            position: relative;
+        }
+
+        li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+            font-size: 1.6em;
+            background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .slide-light li:before {
+            color: #667eea;
+            background: none;
+            -webkit-text-fill-color: #667eea;
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            max-width: 1200px;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 40px 0;
+            font-size: 1.2em;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        th, td {
+            padding: 20px 25px;
+            text-align: left;
+        }
+
+        th {
+            background: rgba(0, 0, 0, 0.4);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9em;
+            letter-spacing: 1px;
+        }
+
+        td {
+            background: rgba(255, 255, 255, 0.08);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .slide-light th {
+            background: #667eea;
+            color: white;
+        }
+
+        .slide-light td {
+            background: white;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        tr:hover td {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .slide-light tr:hover td {
+            background: #f8f9fa;
+        }
+
+        /* Quote */
+        .quote {
+            font-size: 1.6em;
+            font-style: italic;
+            padding: 35px 40px;
+            border-left: 6px solid;
+            border-image: linear-gradient(to bottom, #ffd89b, #19547b) 1;
+            margin: 40px 0;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 0 16px 16px 0;
+        }
+
+        .slide-light .quote {
+            background: #f8f9fa;
+            border-left-color: #667eea;
+            border-image: none;
+            color: #1a1a2e;
+        }
+
+        /* Icons */
+        .icon {
+            font-size: 4em;
+            margin-bottom: 25px;
+            display: block;
+            filter: drop-shadow(0 4px 20px rgba(0,0,0,0.3));
+        }
+
+        .logo-large {
+            font-size: 6em;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 2;
+            filter: drop-shadow(0 8px 32px rgba(0,0,0,0.4));
+        }
+
+        /* Highlight */
+        .highlight {
+            background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 8px;
+            font-weight: 700;
+            display: inline-block;
+        }
+
+        .slide-light .highlight {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        /* CTA Button */
+        .cta-button {
+            background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+            color: white;
+            padding: 25px 60px;
+            border-radius: 60px;
+            font-size: 1.6em;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 40px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Footer */
+        .slide-number {
+            position: absolute;
+            bottom: 40px;
+            right: 50px;
+            font-size: 1.1em;
+            opacity: 0.7;
+            font-weight: 600;
+            background: rgba(255,255,255,0.2);
+            padding: 10px 20px;
+            border-radius: 50px;
+        }
+
+        /* Step Flow */
+        .flow-step {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            padding: 25px 35px;
+            border-radius: 16px;
+            margin: 15px 0;
+            border-left: 5px solid;
+            border-image: linear-gradient(to bottom, #ffd89b, #19547b) 1;
+            transition: all 0.3s ease;
+        }
+
+        .flow-step:hover {
+            background: rgba(255, 255, 255, 0.18);
+            transform: translateX(10px);
+        }
+
+        .slide-light .flow-step {
+            background: white;
+            border-left-color: #667eea;
+            border-image: none;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Contact Info */
+        .contact-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            padding: 40px 60px;
+            border-radius: 24px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            margin: 20px;
+            text-align: left;
+            max-width: 600px;
+        }
+
+        .slide-light .contact-card {
+            background: white;
+            border: 2px solid #667eea;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+            font-size: 1.4em;
+        }
+
+        .contact-icon {
+            font-size: 1.8em;
+            margin-right: 20px;
+            min-width: 40px;
+        }
+
+        /* Navigation */
+        .nav-buttons {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+            background: rgba(0,0,0,0.6);
+            padding: 15px 30px;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.05);
+        }
+
+        /* Print Button */
+        .print-btn {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.2em;
+            font-weight: 700;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .print-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 30px rgba(0,0,0,0.4);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .slide { padding: 50px 30px; }
+            h1 { font-size: 3.5em; }
+            h2 { font-size: 2.5em; }
+            .grid-2, .grid-3 { grid-template-columns: 1fr; }
+        }
+
+        @media print {
+            .slide {
+                page-break-after: always;
+                width: 297mm;
+                height: 210mm;
+                padding: 40px;
+            }
+            .nav-buttons, .print-btn, .slide-number { display: none; }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate {
+            animation: fadeInUp 0.8s ease-out;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Print Button -->
+<button class="print-btn" onclick="window.print()">🖨️ Print to PDF</button>
+
+<!-- Navigation -->
+<div class="nav-buttons">
+    <button class="nav-btn" onclick="previousSlide()">← Previous</button>
+    <button class="nav-btn" onclick="nextSlide()">Next →</button>
+</div>
+
+<!-- Slide 1: Hero Title -->
+<div class="slide slide-hero" id="slide-1">
+    <div class="logo-large animate">🌉</div>
+    <h1 class="animate">EduBridge AI</h1>
+    <p class="subtitle animate">Education Beyond Conflict</p>
+    <p class="tagline animate">AI-powered learning for students in war zones</p>
+    <p style="margin-top: 50px; font-size: 1.5em; font-weight: 600; position: relative; z-index: 2;" class="animate">⚡ Powered by Microsoft Azure AI</p>
+    <div class="slide-number">1 / 19</div>
+</div>
+
+<!-- Slide 2: Opening Story -->
+<div class="slide slide-light" id="slide-2">
+    <h2>💫 Meet Amira, 14, from Aleppo</h2>
+    <div style="max-width: 1000px; text-align: left;">
+        <div class="card" style="margin: 20px 0;">
+            <p style="font-size: 1.5em;"><strong>📍 Her Reality:</strong> School destroyed in 2022. No teachers. No books. Internet cuts daily.</p>
+        </div>
+        <div class="card" style="margin: 20px 0; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+            <p style="font-size: 1.5em;"><strong>✨ Discovery:</strong> Found EduBridge AI on a donated tablet at refugee center</p>
+        </div>
+        <div class="card" style="margin: 20px 0;">
+            <p style="font-size: 1.5em;"><strong>📚 Progress:</strong> In 6 months → Completed algebra, biology, English</p>
+        </div>
+        <div class="card" style="margin: 20px 0; background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); color: white;">
+            <p style="font-size: 1.5em;"><strong>👩‍🏫 Impact:</strong> Today, Amira tutors 12 younger students</p>
+        </div>
+    </div>
+    <div class="stat-box" style="margin-top: 50px;">
+        <strong style="font-size: 2em;">This is why we built EduBridge AI</strong>
+    </div>
+    <div class="slide-number">2 / 19</div>
+</div>
+
+<!-- Slide 3: The Problem -->
+<div class="slide slide-dark" id="slide-3">
+    <h2>🚨 The Crisis</h2>
+    <div class="stat-box" style="max-width: 700px;">
+        <span class="big-number">224M</span>
+        <p style="font-size: 1.6em; font-weight: 600;">Children affected by armed conflict</p>
+    </div>
+    <div class="grid-3">
+        <div class="card">
+            <div class="icon">📚</div>
+            <h3 style="color: #ffd89b;">78M</h3>
+            <p>Completely out of school</p>
+        </div>
+        <div class="card">
+            <div class="icon">🏫</div>
+            <h3 style="color: #ffd89b;">10,000+</h3>
+            <p>Schools destroyed or occupied</p>
+        </div>
+        <div class="card">
+            <div class="icon">⏱️</div>
+            <h3 style="color: #ffd89b;">3.5 Years</h3>
+            <p>Average education disruption</p>
+        </div>
+    </div>
+    <p style="margin-top: 60px; font-size: 2.2em; font-weight: 700; text-align: center;">
+        When education stops, futures collapse
+    </p>
+    <div class="slide-number">3 / 19</div>
+</div>
+
+<!-- Slide 4: Market Opportunity -->
+<div class="slide slide-light" id="slide-4">
+    <h2>💰 Market Opportunity</h2>
+    <div class="stat-box">
+        <span class="big-number">$12.8B</span>
+        <p style="font-size: 1.8em; font-weight: 600;">Humanitarian Education Market</p>
+        <p style="font-size: 1.2em; margin-top: 10px;">Growing 18% annually (2024-2030)</p>
+    </div>
+    <div class="grid-2">
+        <div class="card">
+            <h3>📊 Our Target Market</h3>
+            <ul>
+                <li><strong>TAM:</strong> 224M conflict-affected students globally</li>
+                <li><strong>SAM:</strong> 78M out-of-school children in conflict zones</li>
+                <li><strong>SOM:</strong> 5M students (Year 1-3 target)</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>🌍 Key Regions</h3>
+            <ul>
+                <li><strong>MENA:</strong> Syria, Yemen, Gaza → 45M affected</li>
+                <li><strong>Sub-Saharan Africa:</strong> DRC, Somalia → 62M</li>
+                <li><strong>Eastern Europe:</strong> Ukraine → 5.3M</li>
+                <li><strong>South Asia:</strong> Afghanistan, Myanmar → 28M</li>
+            </ul>
+        </div>
+    </div>
+    <div class="slide-number">4 / 19</div>
+</div>
+
+<!-- Slide 5: Solution -->
+<div class="slide slide-accent" id="slide-5">
+    <h2>✅ Our Solution</h2>
+    <p style="font-size: 1.8em; font-weight: 600; margin-bottom: 40px;">
+        A lightweight, trauma-informed AI learning platform for crisis environments
+    </p>
+    <div class="grid-3">
+        <div class="card">
+            <div class="icon">📸</div>
+            <h3>Image-Based</h3>
+            <p>Snap a photo of any question—no typing required</p>
+        </div>
+        <div class="card">
+            <div class="icon">🧠</div>
+            <h3>AI-Powered</h3>
+            <p>GPT-4 generates step-by-step explanations</p>
+        </div>
+        <div class="card">
+            <div class="icon">🔊</div>
+            <h3>Audio Learning</h3>
+            <p>Text-to-speech in 40+ languages</p>
+        </div>
+        <div class="card">
+            <div class="icon">📶</div>
+            <h3>Offline-Lite</h3>
+            <p>Works on 2G, caches locally</p>
+        </div>
+        <div class="card">
+            <div class="icon">💚</div>
+            <h3>Trauma-Aware</h3>
+            <p>Encouraging tone, celebrates progress</p>
+        </div>
+        <div class="card">
+            <div class="icon">📝</div>
+            <h3>Adaptive Quizzes</h3>
+            <p>AI personalizes practice problems</p>
+        </div>
+    </div>
+    <div class="slide-number">5 / 19</div>
+</div>
+
+<!-- Slide 6: How It Works -->
+<div class="slide slide-light" id="slide-6">
+    <h2>⚙️ How It Works</h2>
+    <p style="font-size: 1.5em; margin-bottom: 40px; font-weight: 600;">
+        Powered by Microsoft Azure AI Services
+    </p>
+    <div style="max-width: 800px; width: 100%;">
+        <div class="flow-step">
+            <strong style="font-size: 1.3em; color: #667eea;">1. Image Upload</strong> → Azure AI Vision extracts text & context
+        </div>
+        <div class="flow-step">
+            <strong style="font-size: 1.3em; color: #667eea;">2. Question Analysis</strong> → Azure OpenAI (GPT-4) understands intent
+        </div>
+        <div class="flow-step">
+            <strong style="font-size: 1.3em; color: #667eea;">3. Generate Explanation</strong> → Step-by-step adaptive learning path
+        </div>
+        <div class="flow-step">
+            <strong style="font-size: 1.3em; color: #667eea;">4. Text-to-Speech</strong> → Azure Speech in student's native language
+        </div>
+        <div class="flow-step">
+            <strong style="font-size: 1.3em; color: #667eea;">5. Practice Quiz</strong> → AI creates personalized follow-up questions
+        </div>
+        <div class="flow-step">
+            <strong style="font-size: 1.3em; color: #667eea;">6. Progress Tracking</strong> → Azure SQL + offline sync when available
+        </div>
+    </div>
+    <div class="stat-box" style="margin-top: 40px;">
+        <strong style="font-size: 1.5em;">⚡ 99.9% Uptime | Sub-3s Response on 2G | GDPR Compliant</strong>
+    </div>
+    <div class="slide-number">6 / 19</div>
+</div>
+
+<!-- Slide 7: Competitive Advantage -->
+<div class="slide slide-blue" id="slide-7">
+    <h2>🏆 Why We Win</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Competitor</th>
+                <th>Their Limitation</th>
+                <th>Our Advantage</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Khan Academy Offline</strong></td>
+                <td>Video-heavy (GBs), English-only</td>
+                <td>Image-based, 90% less data, 40+ languages</td>
+            </tr>
+            <tr>
+                <td><strong>Rumie Learn</strong></td>
+                <td>Static content, no personalization</td>
+                <td>Real-time AI adaptation to student level</td>
+            </tr>
+            <tr>
+                <td><strong>WhatsApp Tutoring</strong></td>
+                <td>Volunteer-dependent, inconsistent</td>
+                <td>24/7 AI availability, standardized quality</td>
+            </tr>
+            <tr>
+                <td><strong>UNICEF Learning Passport</strong></td>
+                <td>Requires stable internet</td>
+                <td>Offline-lite with background sync</td>
+            </tr>
+        </tbody>
+    </table>
+    <div class="stat-box" style="margin-top: 30px;">
+        <strong style="font-size: 1.8em;">🎯 ONLY solution combining:<br>Image Input + AI Tutoring + Offline Capability + Trauma-Aware Design</strong>
+    </div>
+    <div class="slide-number">7 / 19</div>
+</div>
+
+<!-- Slide 8: Traction -->
+<div class="slide slide-light" id="slide-8">
+    <h2>📈 Traction & Validation</h2>
+    <p style="font-size: 1.4em; margin-bottom: 30px;"><strong>Pilot Program:</strong> Oct 2024 - Jan 2025 | 847 students | Turkey, Jordan, Lebanon</p>
+    <div class="grid-3">
+        <div class="stat-box">
+            <span class="big-number">74%</span>
+            <p>Engagement rate (4+ days/week)</p>
+        </div>
+        <div class="stat-box">
+            <span class="big-number">2.3</span>
+            <p>Grade levels improved</p>
+        </div>
+        <div class="stat-box">
+            <span class="big-number">12,400+</span>
+            <p>Questions processed</p>
+        </div>
+    </div>
+    <h3>🤝 Partnerships Secured</h3>
+    <div class="grid-2" style="margin-top: 20px;">
+        <div class="card">
+            <p><strong>✅ UNICEF Innovation Fund</strong><br>$100K Letter of Intent</p>
+        </div>
+        <div class="card">
+            <p><strong>✅ Save the Children</strong><br>MOU for Syria & Yemen expansion</p>
+        </div>
+        <div class="card">
+            <p><strong>✅ Refugee Education Trust</strong><br>5-country distribution partnership</p>
+        </div>
+        <div class="card">
+            <p><strong>✅ Microsoft for Startups</strong><br>$150K Azure credits + technical support</p>
+        </div>
+    </div>
+    <div class="quote" style="margin-top: 40px;">
+        "For the first time in 3 years, my daughter is excited about learning again."
+        <br><em>— Parent, Zaatari Refugee Camp, Jordan</em>
+    </div>
+    <div class="slide-number">8 / 19</div>
+</div>
+
+<!-- Slide 9: Business Model -->
+<div class="slide slide-dark" id="slide-9">
+    <h2>💼 Business Model</h2>
+    <div class="grid-2">
+        <div class="card">
+            <h3 style="color: #ffd89b;">💰 Revenue Streams</h3>
+            <ul>
+                <li><strong>B2B (70%):</strong> $2-5/student/month from NGOs & UN agencies</li>
+                <li><strong>Freemium (30%):</strong> $3/month premium tier for families</li>
+                <li><strong>Grants:</strong> Bridge funding during scale phase</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3 style="color: #ffd89b;">📊 Unit Economics</h3>
+            <ul>
+                <li><strong>CAC:</strong> $8 per student (via NGO partnerships)</li>
+                <li><strong>LTV:</strong> $48 (24-month average retention)</li>
+                <li><strong>LTV:CAC Ratio:</strong> 6:1</li>
+                <li><strong>Gross Margin:</strong> 78%</li>
+            </ul>
+        </div>
+    </div>
+    <div class="stat-box" style="margin-top: 50px;">
+        <p style="font-size: 1.8em; font-weight: 700;">Break-even at 50,000 users (Month 18)</p>
+        <p style="font-size: 1.5em; margin-top: 15px;">Cashflow positive: Month 24</p>
+    </div>
+    <div class="slide-number">9 / 19</div>
+</div>
+
+<!-- Slide 10: Go-to-Market -->
+<div class="slide slide-light" id="slide-10">
+    <h2>🚀 Go-to-Market Strategy</h2>
+    <div class="grid-3">
+        <div class="card" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); color: white;">
+            <h3>Phase 1 (M1-6)</h3>
+            <p style="font-size: 1.3em; font-weight: 700;">✅ IN PROGRESS</p>
+            <p><strong>Target:</strong> Syria & Palestine refugees in Turkey, Jordan, Lebanon</p>
+            <p><strong>Channel:</strong> 3 major NGO partnerships</p>
+            <p style="margin-top: 15px; font-weight: 700;">Goal: 10K users</p>
+        </div>
+        <div class="card">
+            <h3>Phase 2 (M7-18)</h3>
+            <p><strong>Target:</strong> Yemen, Sudan, Ukraine</p>
+            <p><strong>Channel:</strong> UNICEF country offices + education ministries</p>
+            <p style="margin-top: 15px; font-weight: 700;">Goal: 100K users</p>
+        </div>
+        <div class="card">
+            <h3>Phase 3 (M19-36)</h3>
+            <p><strong>Target:</strong> Sub-Saharan Africa, Afghanistan, Myanmar</p>
+            <p><strong>Channel:</strong> Mobile carriers + API partnerships</p>
+            <p style="margin-top: 15px; font-weight: 700;">Goal: 500K users</p>
+        </div>
+    </div>
+    <h3 style="margin-top: 50px;">📦 Distribution Strategy</h3>
+    <div class="grid-2">
+        <div class="card">
+            <strong>Physical Distribution</strong>
+            <ul style="margin-top: 15px;">
+                <li>Pre-loaded tablets via NGO distribution</li>
+                <li>SD card content packages</li>
+                <li>SMS-based onboarding (no app store)</li>
+            </ul>
+        </div>
+        <div class="card">
+            <strong>Digital Distribution</strong>
+            <ul style="margin-top: 15px;">
+                <li>Direct download (optimized 12MB APK)</li>
+                <li>Progressive Web App (no installation)</li>
+                <li>Partnership integrations</li>
+            </ul>
+        </div>
+    </div>
+    <div class="slide-number">10 / 19</div>
+</div>
+
+<!-- Slide 11: Team -->
+<div class="slide slide-accent" id="slide-11">
+    <h2>👥 Team</h2>
+    <div class="grid-2" style="max-width: 1200px;">
+        <div class="card">
+            <h3>Youssef Salama</h3>
+            <p style="font-weight: 700; font-size: 1.3em; color: #1a1a2e;">Founder & CEO</p>
+            <ul style="margin-top: 15px;">
+                <li>MS Computer Science (AI/ML focus), Cairo University</li>
+                <li>Built learning platforms for 100K+ users</li>
+                <li>Family displaced from Gaza - lived experience</li>
+                <li>Skills: Azure AI, full-stack, Arabic/English</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>[Co-Founder Name]</h3>
+            <p style="font-weight: 700; font-size: 1.3em; color: #1a1a2e;">Head of Education & Impact</p>
+            <ul style="margin-top: 15px;">
+                <li>MA Education Policy, 8 years with Save the Children</li>
+                <li>Designed curriculum for refugee programs</li>
+                <li>Trauma-informed pedagogy expert</li>
+                <li>Skills: NGO partnerships, curriculum design</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>[Technical Lead Name]</h3>
+            <p style="font-weight: 700; font-size: 1.3em; color: #1a1a2e;">Lead AI Engineer</p>
+            <ul style="margin-top: 15px;">
+                <li>BS Computer Engineering, 5 years in NLP/CV</li>
+                <li>Built OCR systems for low-resource languages</li>
+                <li>Mobile optimization specialist</li>
+                <li>Skills: Azure OpenAI, multilingual AI</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>Key Advisors</h3>
+            <ul style="margin-top: 15px;">
+                <li><strong>Dr. [Name]:</strong> Child Psychologist (conflict trauma)</li>
+                <li><strong>[Name]:</strong> Former UNICEF Education Director (MENA)</li>
+                <li><strong>[Name]:</strong> Microsoft Azure AI Technical Advisor</li>
+            </ul>
+        </div>
+    </div>
+    <p style="margin-top: 40px; font-size: 1.8em; font-weight: 700;">
+        Why we'll win: Lived experience + Technical depth + Education expertise + NGO network
+    </p>
+    <div class="slide-number">11 / 19</div>
+</div>
+
+<!-- Slide 12: Roadmap -->
+<div class="slide slide-light" id="slide-12">
+    <h2>🗺️ Roadmap</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Timeline</th>
+                <th>Milestone</th>
+                <th>Impact</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Q4 2024 ✅</strong></td>
+                <td>MVP Launch + Pilot (847 students)<br>Microsoft partnership secured</td>
+                <td>Proof of concept validated</td>
+            </tr>
+            <tr>
+                <td><strong>Q1-Q2 2025</strong></td>
+                <td>Offline-first mode<br>10 languages + 4 subjects<br>Parent dashboard via SMS</td>
+                <td>Product-market fit<br>25K users</td>
+            </tr>
+            <tr>
+                <td><strong>Q3-Q4 2025</strong></td>
+                <td>10 NGO partnerships<br>5 new countries<br>Team: 5 → 15 employees</td>
+                <td>Scale operations<br>100K users</td>
+            </tr>
+            <tr>
+                <td><strong>2026</strong></td>
+                <td>Voice AI conversations<br>Community features<br>Teacher tools + API launch</td>
+                <td>Platform maturity<br>Break-even achieved</td>
+            </tr>
+            <tr>
+                <td><strong>2027+</strong></td>
+                <td>1M+ students<br>Open-source core tech<br>Self-sustaining business</td>
+                <td>Global humanitarian impact</td>
+            </tr>
+        </tbody>
+    </table>
+    <div class="slide-number">12 / 19</div>
+</div>
+
+<!-- Slide 13: The Ask -->
+<div class="slide slide-warm" id="slide-13">
+    <h2>💵 The Ask</h2>
+    <div class="stat-box" style="max-width: 600px;">
+        <span class="big-number">$850K</span>
+        <p style="font-size: 1.8em; font-weight: 700;">Seed Round</p>
+        <p style="font-size: 1.2em; margin-top: 10px;">18-Month Runway to Series A</p>
+    </div>
+    <h3 style="margin-top: 50px;">Use of Funds</h3>
+    <div class="grid-3">
+        <div class="card">
+            <h3 style="color: #1a1a2e;">40% - $340K</h3>
+            <p style="font-weight: 700;">Product Development</p>
+            <ul style="margin-top: 10px;">
+                <li>Offline-first architecture</li>
+                <li>10 languages expansion</li>
+                <li>AI model optimization</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3 style="color: #1a1a2e;">35% - $298K</h3>
+            <p style="font-weight: 700;">Go-to-Market</p>
+            <ul style="margin-top: 10px;">
+                <li>NGO partnership team</li>
+                <li>5 country pilots</li>
+                <li>Content localization</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3 style="color: #1a1a2e;">25% - $212K</h3>
+            <p style="font-weight: 700;">Operations</p>
+            <ul style="margin-top: 10px;">
+                <li>Azure scaling</li>
+                <li>5 FT hires</li>
+                <li>Legal/compliance</li>
+            </ul>
+        </div>
+    </div>
+    <div class="stat-box" style="margin-top: 40px;">
+        <p style="font-size: 1.5em;"><strong>Milestones:</strong></p>
+        <p style="margin-top: 15px;">M6: 25K users | M12: 75K users + Break-even | M18: 150K users + Series A</p>
+        <p style="margin-top: 30px; font-size: 1.3em;"><strong>Current Status:</strong> $250K committed (Microsoft + UNICEF)</p>
+        <p style="color: #1a1a2e; font-size: 1.8em; font-weight: 700; margin-top: 15px;">$600K to close this round</p>
+    </div>
+    <div class="slide-number">13 / 19</div>
+</div>
+
+<!-- Slide 14: Financials -->
+<div class="slide slide-light" id="slide-14">
+    <h2>📊 3-Year Projections</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Year</th>
+                <th>Users</th>
+                <th>Revenue</th>
+                <th>Gross Profit</th>
+                <th>Net Income</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>2025</strong></td>
+                <td>50K</td>
+                <td>$450K</td>
+                <td>$360K (80%)</td>
+                <td><span class="highlight">-$160K</span></td>
+            </tr>
+            <tr>
+                <td><strong>2026</strong></td>
+                <td>200K</td>
+                <td>$2.1M</td>
+                <td>$1.78M (85%)</td>
+                <td><span class="highlight">+$580K</span></td>
+            </tr>
+            <tr>
+                <td><strong>2027</strong></td>
+                <td>500K</td>
+                <td>$6.8M</td>
+                <td>$5.85M (86%)</td>
+                <td><span class="highlight">+$3.05M</span></td>
+            </tr>
+        </tbody>
+    </table>
+    <div class="grid-2" style="margin-top: 40px;">
+        <div class="card">
+            <h3>📈 Key Assumptions</h3>
+            <ul>
+                <li>$18 avg revenue per user/year (blended)</li>
+                <li>200% YoY user growth (conservative)</li>
+                <li>85% annual retention rate</li>
+                <li>Gross margin scales to 86%</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>🚀 Path to Series A (Month 18)</h3>
+            <ul>
+                <li>Proven unit economics at 150K users</li>
+                <li>Multiple 6-figure NGO contracts</li>
+                <li>Clear path to 1M users</li>
+                <li>Raise $3M at $15M valuation</li>
+            </ul>
+        </div>
+    </div>
+    <div class="slide-number">14 / 19</div>
+</div>
+
+<!-- Slide 15: Impact & SDGs -->
+<div class="slide slide-dark" id="slide-15">
+    <h2>🌍 Impact & UN SDGs</h2>
+    <div class="grid-3" style="margin-bottom: 40px;">
+        <div class="stat-box">
+            <div class="icon">🎯</div>
+            <strong style="font-size: 1.8em;">SDG 4</strong>
+            <p>Quality Education</p>
+        </div>
+        <div class="stat-box">
+            <div class="icon">⚖️</div>
+            <strong style="font-size: 1.8em;">SDG 10</strong>
+            <p>Reduced Inequalities</p>
+        </div>
+        <div class="stat-box">
+            <div class="icon">🕊️</div>
+            <strong style="font-size: 1.8em;">SDG 16</strong>
+            <p>Peace & Justice</p>
+        </div>
+    </div>
+    <h3 style="color: #ffd89b;">3-Year Impact Targets</h3>
+    <div class="grid-2">
+        <div class="card">
+            <span class="big-number">500K</span>
+            <p>Students re-engaged in learning</p>
+        </div>
+        <div class="card">
+            <span class="big-number">12M</span>
+            <p>Hours of educational content delivered</p>
+        </div>
+        <div class="card">
+            <span class="big-number">50K</span>
+            <p>Students transitioned to formal schooling</p>
+        </div>
+        <div class="card">
+            <span class="big-number">15</span>
+            <p>Conflict zones served globally</p>
+        </div>
+    </div>
+    <p style="margin-top: 50px; font-size: 1.8em; font-weight: 700; text-align: center;">
+        Education is the single greatest predictor of post-conflict stability
+    </p>
+    <div class="slide-number">15 / 19</div>
+</div>
+
+<!-- Slide 16: Risk Mitigation -->
+<div class="slide slide-light" id="slide-16">
+    <h2>🛡️ Risk Mitigation</h2>
+    <div class="grid-2">
+        <div class="card">
+            <h3>🔒 Data Privacy & Child Safety</h3>
+            <p><strong>Risk:</strong> Vulnerable children's data in conflict zones</p>
+            <p><strong>Mitigation:</strong> Zero PII collection, encrypted local storage, COPPA/GDPR compliant, external security audits</p>
+        </div>
+        <div class="card">
+            <h3>🌐 Political Restrictions</h3>
+            <p><strong>Risk:</strong> Governments blocking access</p>
+            <p><strong>Mitigation:</strong> Peer-to-peer distribution via SD cards, local networks, no centralized blocking point</p>
+        </div>
+        <div class="card">
+            <h3>🤖 Content Moderation</h3>
+            <p><strong>Risk:</strong> AI generating inappropriate content</p>
+            <p><strong>Mitigation:</strong> Custom content filters, human review of flagged responses, Trust & Safety partnership</p>
+        </div>
+        <div class="card">
+            <h3>💰 Funding Dependency</h3>
+            <p><strong>Risk:</strong> Over-reliance on grants</p>
+            <p><strong>Mitigation:</strong> B2B revenue model, diversified funding, path to profitability Month 24</p>
+        </div>
+        <div class="card">
+            <h3>☁️ Azure Costs/Downtime</h3>
+            <p><strong>Risk:</strong> Service interruptions or unsustainable costs</p>
+            <p><strong>Mitigation:</strong> Multi-region deployment, aggressive caching, reserved instances optimization</p>
+        </div>
+        <div class="card">
+            <h3>📡 Connectivity Challenges</h3>
+            <p><strong>Risk:</strong> Students in zero-connectivity areas</p>
+            <p><strong>Mitigation:</strong> Offline-first architecture, pre-loaded content packages, SMS-based onboarding</p>
+        </div>
+    </div>
+    <div class="slide-number">16 / 19</div>
+</div>
+
+<!-- Slide 17: Why Now -->
+<div class="slide slide-blue" id="slide-17">
+    <h2>🎯 Why Now?</h2>
+    <p style="font-size: 1.6em; font-weight: 600; margin-bottom: 40px;">Perfect Storm of Opportunity</p>
+    <div class="grid-2">
+        <div class="card">
+            <h3>📈 Conflict is Escalating</h3>
+            <p>224M children affected (up from 175M in 2020)</p>
+            <p>Ukraine crisis proving technology's role in wartime education</p>
+        </div>
+        <div class="card">
+            <h3>🤖 AI is Finally Capable</h3>
+            <p>GPT-4 level models can truly tutor, not just search</p>
+            <p>Multimodal AI enables image-based learning</p>
+            <p>Costs dropped 10x in 2 years</p>
+        </div>
+        <div class="card">
+            <h3>📱 Infrastructure Exists</h3>
+            <p>4.2B smartphone users globally (even in conflict zones)</p>
+            <p>Azure/cloud mature for humanitarian scale</p>
+            <p>Offline-first tech now production-ready</p>
+        </div>
+        <div class="card">
+            <h3>💰 Funding is Available</h3>
+            <p>$12.8B humanitarian education market</p>
+            <p>Impact investing growing 25% annually</p>
+            <p>ESG mandates pushing corporate partnerships</p>
+        </div>
+    </div>
+    <div class="stat-box" style="margin-top: 50px;">
+        <p style="font-size: 2.5em; font-weight: 700;">If not now, when?</p>
+    </div>
+    <div class="slide-number">17 / 19</div>
+</div>
+
+<!-- Slide 18: Vision -->
+<div class="slide slide-accent" id="slide-18">
+    <h2>💚 Vision: Education Should Never Stop</h2>
+    <div style="max-width: 1000px; text-align: center;">
+        <p style="font-size: 2em; line-height: 1.8; margin: 30px 0;">
+            Imagine a world where a child in <strong>Gaza</strong> gets the same quality education as one in <strong>Geneva</strong>
+        </p>
+        <p style="font-size: 2em; line-height: 1.8; margin: 30px 0;">
+            Where <strong>war destroys buildings</strong>, but not <strong>futures</strong>
+        </p>
+        <p style="font-size: 2em; line-height: 1.8; margin: 30px 0;">
+            Where every refugee carries a <strong>classroom in their pocket</strong>
+        </p>
+    </div>
+    <div class="stat-box" style="margin-top: 60px; max-width: 900px;">
+        <p style="font-size: 2.2em; font-weight: 700;">EduBridge AI is Not Just a Product</p>
+        <p style="font-size: 1.6em; margin-top: 20px;">It's a <strong>bridge</strong> between:</p>
+        <p style="font-size: 1.4em; margin-top: 15px;">War and peace | Despair and hope | Displacement and stability</p>
+        <p style="font-size: 1.8em; font-weight: 700; margin-top: 30px;">Today's crisis and tomorrow's leaders</p>
+    </div>
+    <p style="font-size: 2.5em; font-weight: 800; margin-top: 60px;">
+        Every child deserves education.<br>
+        <span style="color: #1a1a2e;">Every. Single. One.</span>
+    </p>
+    <div class="slide-number">18 / 19</div>
+</div>
+
+<!-- Slide 19: Contact -->
+<div class="slide slide-hero" id="slide-19">
+    <h2 style="position: relative; z-index: 2;">📞 Let's Build This Together</h2>
+    <div class="contact-card">
+        <h3 style="color: white; text-align: center; margin-bottom: 30px;">Youssef Salama</h3>
+        <p style="text-align: center; font-size: 1.4em; margin-bottom: 30px; color: rgba(255,255,255,0.9);">Founder & CEO, EduBridge AI</p>
+        <div class="contact-item">
+            <span class="contact-icon">📧</span>
+            <span>truthlesstavernoffical@gmail.com</span>
+        </div>
+        <div class="contact-item">
+            <span class="contact-icon">🌐</span>
+            <span>Website: Coming Soon (Domain in Progress)</span>
+        </div>
+        <div class="contact-item">
+            <span class="contact-icon">📱</span>
+            <span>+20 1500640603</span>
+        </div>
+        <div class="contact-item">
+            <span class="contact-icon">💼</span>
+            <span>LinkedIn: linkedin.com/in/youssef-salama</span>
+        </div>
+        <div class="contact-item">
+            <span class="contact-icon">💬</span>
+            <span>WhatsApp: +20 1500640603</span>
+        </div>
+    </div>
+    <div style="margin-top: 60px; position: relative; z-index: 2;">
+        <h3 style="color: white; margin-bottom: 30px;">How You Can Help</h3>
+        <div class="grid-2" style="max-width: 1000px;">
+            <div class="card">
+                <p style="font-size: 1.4em;"><strong>💰 Invest:</strong> Join our $850K seed round</p>
+            </div>
+            <div class="card">
+                <p style="font-size: 1.4em;"><strong>🤝 Partner:</strong> Connect us with NGOs</p>
+            </div>
+            <div class="card">
+                <p style="font-size: 1.4em;"><strong>🧠 Advise:</strong> Share your expertise</p>
+            </div>
+            <div class="card">
+                <p style="font-size: 1.4em;"><strong>📢 Amplify:</strong> Share our mission</p>
+            </div>
+        </div>
+    </div>
+    <button class="cta-button" style="position: relative; z-index: 2; margin-top: 50px;">
+        Schedule a Demo
+    </button>
+    <p style="margin-top: 50px; font-size: 1.8em; font-weight: 700; position: relative; z-index: 2;">
+        Thank you for believing that education can—and must—transcend conflict.
+    </p>
+    <div class="slide-number">19 / 19</div>
+</div>
+
+<script>
+    let currentSlide = 1;
+    const totalSlides = 19;
+
+    function showSlide(n) {
+        const slides = document.querySelectorAll('.slide');
+        if (n > totalSlides) currentSlide = 1;
+        if (n < 1) currentSlide = totalSlides;
+        
+        slides.forEach((slide, index) => {
+            slide.style.display = index + 1 === currentSlide ? 'flex' : 'none';
+        });
+        
+        window.scrollTo(0, 0);
+    }
+
+    function nextSlide() {
+        currentSlide++;
+        showSlide(currentSlide);
+    }
+
+    function previousSlide() {
+        currentSlide--;
+        showSlide(currentSlide);
+    }
+
+    // Keyboard navigation
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'ArrowRight' || e.key === ' ') {
+            nextSlide();
+        } else if (e.key === 'ArrowLeft') {
+            previousSlide();
+        }
+    });
+
+    // Initialize
+    showSlide(currentSlide);
+</script>
+
+</body>
+</html>
+            
